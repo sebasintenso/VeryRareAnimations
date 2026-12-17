@@ -1,0 +1,67 @@
+name: Compilar VeryRareAnimations
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  mc-1-21-11:
+    name: Minecraft 1.21.11
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v4
+
+      - name: Instalar Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Instalar Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: current
+
+      - name: Compilar
+        run: gradle build
+
+      - name: Guardar el mod compilado
+        uses: actions/upload-artifact@v4
+        with:
+          name: VeryRareAnimations-1.21.11
+          path: |
+            build/libs/*.jar
+            !build/libs/*-sources.jar
+
+  mc-26-2:
+    name: Minecraft 26.2
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: mc-26.2
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v4
+
+      - name: Instalar Java 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 25
+
+      - name: Instalar Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: current
+
+      - name: Compilar
+        run: gradle build
+
+      - name: Guardar el mod compilado
+        uses: actions/upload-artifact@v4
+        with:
+          name: VeryRareAnimations-26.2
+          path: |
+            mc-26.2/build/libs/*.jar
+            !mc-26.2/build/libs/*-sources.jar
