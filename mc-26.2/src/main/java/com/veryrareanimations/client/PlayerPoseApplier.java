@@ -180,6 +180,20 @@ public final class PlayerPoseApplier {
         try {
             Map<String, BedrockAnimation> lib = AnimationLibrary.get();
             if (lib.isEmpty()) return;
+
+            // Caso normal: la capa cuelga del CUERPO del modelo de capa. Se anima ese cuerpo igual que el del jugador
+            // (misma posición e inclinación) y la capa lo sigue sola, pegada a la espalda.
+            if (capeModel instanceof HumanoidModel<?> hm && hm.body.hasChild("cape")) {
+                apply(hm, state);
+                if (state.isCrouching) {
+                    ModelPart cape = hm.body.getChild("cape");
+                    cape.resetPose(); // sin el balanceo de vanilla al agacharse
+                    cape.xRot += (float) Math.toRadians(AnimConfig.CAPE_FLARE_DEG);
+                }
+                return;
+            }
+
+            // Caso alternativo: la capa es una pieza suelta de la raíz. Se coloca a mano.
             PlayerState st = buildState(state);
             Pose pose = AnimationSolver.solve(lib, st);
             double ease = crouchEase(state, st);

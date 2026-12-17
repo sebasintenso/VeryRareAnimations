@@ -41,7 +41,7 @@ public final class AnimConfig {
     public static final double CAPE_PIVOT_Y_PX = -6.0;
 
     /** Capa al agacharse: grados que se separa el borde de abajo de la capa de la espalda (0 = totalmente pegada al torso). */
-    public static final double CAPE_FLARE_DEG = 0.0;
+    public static final double CAPE_FLARE_DEG = 4.0;
 
     /** Capa al agacharse: píxeles extra hacia atrás (positivo = más separada de la espalda, negativo = más metida). */
     public static final double CAPE_EXTRA_BACK_PX = -2.5;
